@@ -1,0 +1,7 @@
+# crontab untuk user radar:  sudo crontab -u radar crontab-radar.txt
+# Server memakai UTC. Jam WIB = UTC + 7.
+*/5 * * * * /usr/bin/php /opt/holistic-radar/cron/fetch.php   >> /opt/holistic-radar/log/fetch.log 2>&1
+0 * * * *   /usr/bin/php /opt/holistic-radar/cron/digest.php  >> /opt/holistic-radar/log/digest.log 2>&1
+0 1 * * *   /usr/bin/php /opt/holistic-radar/cron/summary.php >> /opt/holistic-radar/log/summary.log 2>&1
+0 1 * * 1   /usr/bin/php /opt/holistic-radar/cron/weekly.php  >> /opt/holistic-radar/log/weekly.log 2>&1
+0 20 * * 6  /usr/bin/php /opt/holistic-radar/cron/backup.php  >> /opt/holistic-radar/log/backup.log 2>&1

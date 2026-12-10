@@ -304,7 +304,7 @@ $r = http('GET', '');
 ok($r['code'] === 302 && str_contains($r['headers'], 'login.php'), 'dashboard tanpa login dialihkan ke login.php');
 // Login tanpa password: email terdaftar → kode di email → masuk
 function login_csrf(): string { preg_match('/name="csrf" value="([0-9a-f]+)"/', http('GET', 'login.php')['body'], $m); return $m[1] ?? ''; }
-function last_code(): string { global $DIR; preg_match_all('/Kode masuk Artist Radar: (\d{6})/', (string)@file_get_contents("$DIR/mail.log"), $m); return end($m[1]) ?: ''; }
+function last_code(): string { global $DIR; preg_match_all('/Kode masuk (?:Holistic )?Artist Radar: (\d{6})/', (string)@file_get_contents("$DIR/mail.log"), $m); return end($m[1]) ?: ''; }
 $r = http('POST', 'login.php', ['csrf' => login_csrf(), 'act' => 'kirim', 'email' => 'orang.asing@tes.local']);
 ok(str_contains($r['body'], 'belum terdaftar') && str_contains($r['body'], 'wa.me/6281200000000') && last_code() === '',
     'email belum terdaftar: ditolak, tombol WhatsApp Admin muncul, tidak ada kode dikirim');

@@ -73,15 +73,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 if ($step === 'link' && $linkEmail === null && !$err) $err = 'Link masuk sudah tidak berlaku atau sudah dipakai. Minta kode baru.';
-$waText = 'Halo koordinator, saya tidak bisa masuk Artist Radar' . ($email ? ' (email: ' . $email . ')' : '') . '.';
+$waText = 'Halo koordinator, saya tidak bisa masuk ' . app_name() . ($email ? ' (email: ' . $email . ')' : '') . '.';
 ?><!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Masuk · Artist Radar</title><link rel="stylesheet" href="assets/style.css?v=<?= (int)@filemtime(__DIR__ . '/assets/style.css') ?>"><?= app_head() ?></head>
+<title>Masuk · <?= h(app_name()) ?></title><link rel="stylesheet" href="assets/style.css?v=<?= (int)@filemtime(__DIR__ . '/assets/style.css') ?>"><?= app_head() ?></head>
 <body class="login">
 <div class="panel login-box">
-  <img class="logo login-logo" src="assets/icons/icon-192.png" width="64" height="64" alt="">
-  <h1>Masuk ke Artist Radar</h1>
+  <img class="login-wordmark" src="assets/brand/holistic-wordmark-white.png" width="240" height="77" alt="Holistic Ecosystem">
+  <h1>Masuk ke <?= h(app_name()) ?></h1>
   <?php if ($step === 'link'): ?>
     <?php if ($linkEmail !== null): ?>
       <p class="hint">Masuk sebagai <strong><?= h($linkEmail) ?></strong>?</p>

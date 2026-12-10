@@ -85,7 +85,7 @@ if ($fmt === 'jsonl' || $fmt === 'csv') {
 }
 
 $one = fn(string $sql) => (int)db()->query($sql)->fetchColumn();
-page_start('Ekspor draf · Artist Radar');
+page_start('Ekspor draf · ' . app_name());
 ?>
 <div class="wrap narrow">
   <?php app_header('Ekspor draf'); ?>

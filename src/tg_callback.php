@@ -102,7 +102,7 @@ function tg_bot_username(): string {
     return $u;
 }
 
-const TG_HELP = "<b>Perintah Artist Radar</b>\n"
+const TG_HELP = "<b>Perintah Holistic Artist Radar</b>\n"
     . "/cari &lt;kata atau @akun&gt; — 10 temuan terbaru yang cocok\n"
     . "/merah — semua temuan merah yang belum ditangani\n"
     . "/kuning — 10 temuan kuning terbaru yang belum ditangani\n"

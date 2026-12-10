@@ -43,7 +43,7 @@ try {
         }
         // Link tambahan (bukan link utama grup, jadi link lama tidak dicabut). Yang bergabung lewat link ini
         // harus disetujui admin dulu, supaya link yang bocor ke luar tim tidak langsung membuka grup.
-        $l = tg('createChatInviteLink', ['chat_id' => cfg('tg_chat_id'), 'name' => 'Dashboard Artist Radar', 'creates_join_request' => true]);
+        $l = tg('createChatInviteLink', ['chat_id' => cfg('tg_chat_id'), 'name' => 'Dashboard ' . app_name(), 'creates_join_request' => true]);
         $link = (string)($l['invite_link'] ?? '');
         if (!str_starts_with($link, 'https://t.me/')) throw new RuntimeException('Telegram tidak mengembalikan link undangan.');
         config_set_string('tg_invite_url', $link);

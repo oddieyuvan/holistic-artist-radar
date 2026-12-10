@@ -39,7 +39,7 @@ $fmt = fn(?string $t) => $t ? to_local($t)->format('d M Y, H.i') : '–';
 $csrf = h(csrf_token());
 $isK = is_koordinator();
 
-page_start('Kata kunci · Artist Radar');
+page_start('Kata kunci · ' . app_name());
 ?>
 <div class="wrap narrow">
   <?php app_header('Kata kunci pencarian'); ?>

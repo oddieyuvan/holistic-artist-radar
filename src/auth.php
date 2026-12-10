@@ -120,8 +120,8 @@ function login_send_code(string $email): ?string {
     db()->prepare('INSERT INTO login_codes (email, code_hash, link_hash, expires_at, attempts, created_at) VALUES (?, ?, ?, ?, 0, ?)')
         ->execute([$email, code_hash($email, $code), link_hash($token), gmdate('Y-m-d H:i:s', time() + LOGIN_CODE_TTL), now_utc()]);
     try {
-        send_mail($email, "Kode masuk Artist Radar: $code",
-            "Kode masuk Artist Radar kamu:\n\n    $code\n\nAtau klik link ini untuk langsung masuk:\n" . login_link_url($token)
+        send_mail($email, "Kode masuk " . app_name() . ": $code",
+            "Kode masuk " . app_name() . " kamu:\n\n    $code\n\nAtau klik link ini untuk langsung masuk:\n" . login_link_url($token)
             . "\n\nKode dan link berlaku 10 menit dan hanya bisa dipakai sekali. Kalau kamu tidak sedang masuk, abaikan email ini.\n");
     } catch (Throwable $e) {
         db()->prepare('DELETE FROM login_codes WHERE email = ?')->execute([$email]);

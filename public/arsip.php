@@ -80,7 +80,7 @@ foreach (POST_STATE_LABEL + ['belum' => 'Belum dicek'] as $k => $l) {
     $tiles .= menu_tile(arsip_url(['k' => $k]), STATE_ICON[$k], $l, $kond === $k, $byState[$k] ? (string)$byState[$k] : '');
 }
 
-page_start('Arsip bukti · Artist Radar');
+page_start('Arsip bukti · ' . app_name());
 ?>
 <div class="wrap">
   <?php app_header('Arsip bukti'); ?>

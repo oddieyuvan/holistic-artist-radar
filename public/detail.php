@@ -37,7 +37,7 @@ function copy_area(string $name, string $value, string $label, int $rows, int $d
         . '<textarea id="' . $id . '" name="' . h($name) . '" rows="' . $rows . '">' . h($value) . '</textarea></div>';
 }
 
-page_start('Detail temuan · Artist Radar');
+page_start('Detail temuan · ' . app_name());
 ?>
 <div class="wrap narrow">
   <?php app_header('Detail temuan'); ?>

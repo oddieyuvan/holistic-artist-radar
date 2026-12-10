@@ -102,7 +102,7 @@ $ht = $mt('layers', 'Semua hasil', ['hasil' => ''], $hasil === '');
 foreach (HASIL_LABEL as $k => $l) $ht .= $mt($HASIL_ICON[$k], $l, ['hasil' => $k], $hasil === $k);
 $menuExtra = menu_section('Tindakan', $tt) . menu_section('Hasil', $ht);
 
-page_start('Artist Radar');
+page_start(app_name());
 ?>
 <div class="wrap">
   <?php app_header('Temuan di X', $menuExtra); ?>

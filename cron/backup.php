@@ -43,7 +43,7 @@ function backup_php(string $file): void {
     $sqlite = db_driver() === 'sqlite';
     $gz = gzopen($file, 'wb6');
     if (!$gz) throw new RuntimeException('File backup tidak bisa dibuat.');
-    gzwrite($gz, "-- Backup Artist Radar " . gmdate('Y-m-d H:i:s') . " UTC (ekspor PHP, " . ($sqlite ? 'SQLite' : 'MySQL') . ")\n");
+    gzwrite($gz, "-- Backup " . app_name() . " " . gmdate('Y-m-d H:i:s') . " UTC (ekspor PHP, " . ($sqlite ? 'SQLite' : 'MySQL') . ")\n");
     if (!$sqlite) gzwrite($gz, "SET NAMES utf8mb4;\nSET FOREIGN_KEY_CHECKS=0;\n");
     $tables = $sqlite
         ? $pdo->query("SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name")->fetchAll(PDO::FETCH_KEY_PAIR)
@@ -104,7 +104,7 @@ try {
             tg_text('Backup minggu ini lebih dari 49 MB, tidak dikirim lewat Telegram. File ada di server: ' . h(basename($file)), $owner);
         } else {
             $r = http_multipart('https://api.telegram.org/bot' . cfg('tg_token') . '/sendDocument',
-                ['chat_id' => $owner, 'caption' => 'Backup database Artist Radar ' . gmdate('Y-m-d') . ' (' . $how . '). Simpan di tempat aman.'],
+                ['chat_id' => $owner, 'caption' => 'Backup database ' . app_name() . ' ' . gmdate('Y-m-d') . ' (' . $how . '). Simpan di tempat aman.'],
                 'document', $file);
             if (!($r['json']['ok'] ?? false)) throw new RuntimeException('Backup dibuat, tapi kirim ke chat pribadi gagal: ' . substr((string)$r['raw'], 0, 200));
             echo "Dikirim ke chat pribadi koordinator.\n";

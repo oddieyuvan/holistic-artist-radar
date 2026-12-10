@@ -11,6 +11,8 @@ $CFG = require $cfgFile;
 date_default_timezone_set('UTC'); // semua tanggal di DB disimpan UTC
 
 function cfg(string $key) { global $CFG; return $CFG[$key] ?? null; }
+/** Nama aplikasi di judul, header, email, dan Telegram (config 'app_name'). */
+function app_name(): string { $n = cfg('app_name'); return is_string($n) && trim($n) !== '' ? trim($n) : 'Holistic Artist Radar'; }
 
 define('APP_ROOT_DIR', dirname(__DIR__));
 
@@ -159,9 +161,9 @@ function app_head(): string {
     return '<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">'
         . '<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">'
         . '<link rel="manifest" href="manifest.json">'
-        . '<meta name="theme-color" content="#0F1115">'
+        . '<meta name="theme-color" content="#0C0C0D">'
         . '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">'
-        . '<meta name="apple-mobile-web-app-title" content="Artist Radar">'
+        . '<meta name="apple-mobile-web-app-title" content="' . h(app_name()) . '">'
         . '<meta name="apple-mobile-web-app-status-bar-style" content="black">';
 }
 
