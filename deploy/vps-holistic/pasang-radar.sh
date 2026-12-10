@@ -8,10 +8,12 @@ set -euo pipefail
 DOMAIN="${DOMAIN:-radar.holisticecosystem.id}"
 REPO="${REPO:-https://github.com/oddieyuvan/holistic-artist-radar.git}"
 BRANCH="${BRANCH:-main}"
+OWNER_EMAIL="${OWNER_EMAIL:-}"
 DIR=/opt/holistic-radar
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
 [ "$(id -u)" = 0 ] || { echo "Jalankan dengan sudo/root."; exit 1; }
+[ -f "$DIR/config.php" ] || [[ "$OWNER_EMAIL" == *@* ]] || { echo "Isi email koordinator utama: sudo OWNER_EMAIL=nama@email.com bash $0"; exit 1; }
 
 echo "== 1. Paket PHP"
 apt-get update -qq
@@ -45,9 +47,16 @@ if [ ! -f "$DIR/config.php" ]; then
     $c["db"] = ["driver" => "sqlite", "path" => "'"$DIR"'/db/radar.sqlite"];
     $c["dashboard_url"] = "https://'"$DOMAIN"'/";
     $c["archive_dir"] = "'"$DIR"'/arsip"; $c["backup_dir"] = "'"$DIR"'/cadangan/db"; $c["backup_method"] = "php";
+    $c["owner_email"] = "'"$OWNER_EMAIL"'";
+    $c["app_secret"] = bin2hex(random_bytes(32));
+    $c["mail"]["from_name"] = $c["app_name"];
+    // Mulai tanpa kata kunci: tidak ada pencarian ke X (dan tidak ada biaya) sampai kata disetujui di dashboard
+    $c["x_queries"] = ["utama" => "", "terkait" => ""];
+    $c["x_reply_to"] = ""; $c["hidden_terms"] = []; unset($c["terkait_negate_utama"]);
     file_put_contents("'"$DIR"'/config.php", "<?php\n// Dibuat pasang-radar.sh. Rahasia diisi lewat php cron/set_secret.php dll.\nreturn " . var_export($c, true) . ";\n");'
   chmod 640 "$DIR/config.php"; chown radar:radar "$DIR/config.php"
-  echo "   config.php dibuat. Isi nilai non-rahasia (owner_email, x_reply_to, x_queries, mail.user) lalu rahasia lewat skrip."
+  sudo -u radar php "$DIR/cron/migrate_v2.php" > "$DIR/log/migrate.log" 2>&1 || { cat "$DIR/log/migrate.log"; exit 1; }
+  echo "   config.php dibuat (tanpa kata kunci, koordinator utama $OWNER_EMAIL). Isi mail.user dan mail.from, lalu rahasia lewat skrip."
 fi
 
 echo "== 4. PHP-FPM pool"
@@ -69,12 +78,11 @@ Selesai. Langkah berikutnya:
   1. DNS: A record $DOMAIN -> IP VPS ini (kalau belum).
   2. HTTPS: certbot --nginx -d $DOMAIN
   3. Rahasia (diketik tersembunyi), dari $DIR:
-       sudo -u radar php cron/set_secret.php generate
        sudo -u radar php cron/set_secret.php x
        sudo -u radar php cron/set_secret.php telegram
        sudo -u radar php cron/set_secret.php telegram-chat
        sudo -u radar php cron/set_mail_pass.php
        sudo -u radar php cron/set_anthropic_key.php   (opsional)
-  4. Kata kunci awal: sudo -u radar php cron/migrate_v2.php
+  4. Kata kunci: diusulkan dan disetujui lewat halaman Kata kunci di dashboard.
   5. Telegram: sudo -u radar php cron/tg_setup.php --webhook --commands --invite
 MSG
