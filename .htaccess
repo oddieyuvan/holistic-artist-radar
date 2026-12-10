@@ -1,0 +1,7 @@
+# Pengaman cadangan kalau folder proyek tidak sengaja ditaruh di dalam public_html.
+# Folder public/ punya .htaccess sendiri; config, skema, dokumen, arsip, dan backup tidak boleh dibuka dari browser.
+Options -Indexes
+<FilesMatch "^(config\.php|config\.example\.php|schema\.sql|schema\.sqlite\.sql|.*\.sqlite|.*\.md|.*\.log|.*\.gz|.*\.zip|\.htaccess)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^.*/(src|cron|tests|tools|prompts|knowledge|arsip|cadangan)(/.*)?$

@@ -1,0 +1,9 @@
+# rahasia & data — jangan di-commit
+config.php
+*.sqlite
+*.sqlite-*
+*.log
+cadangan/
+arsip/
+.claude/
+.DS_Store
