@@ -17,7 +17,7 @@ $s = db()->prepare("SELECT * FROM activity_log $where ORDER BY id DESC LIMIT 101
 $s->execute($args);
 $rows = $s->fetchAll();
 $more = count($rows) > 100; $rows = array_slice($rows, 0, 100);
-page_start('Log aktivitas · Artist Radar');
+page_start('Log aktivitas · ' . app_name());
 ?>
 <div class="wrap narrow">
   <?php app_header('Log aktivitas'); ?>

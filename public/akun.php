@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $bot = tg_bot_username();
 $csrf = h(csrf_token());
-page_start('Tautkan Telegram · Artist Radar');
+page_start('Tautkan Telegram · ' . app_name());
 ?>
 <div class="wrap narrow">
   <?php app_header('Akun Telegram'); ?>

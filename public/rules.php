@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $rules = db()->query("SELECT * FROM color_rules ORDER BY level = 'merah' DESC, phrase_norm")->fetchAll();
 $csrf = h(csrf_token());
-page_start('Aturan warna · Artist Radar');
+page_start('Aturan warna · ' . app_name());
 ?>
 <div class="wrap narrow">
   <?php app_header('Aturan warna otomatis'); ?>

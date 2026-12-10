@@ -208,7 +208,7 @@ function app_header(string $subtitle, string $extra = ''): void {
   <div class="top-row">
     <a class="brand" href="./">
       <img class="logo" src="assets/icons/icon-192.png" width="42" height="42" alt="">
-      <div><strong>Artist Radar</strong><span><?= h($subtitle) ?></span></div>
+      <div><strong><?= h(app_name()) ?></strong><span><?= h($subtitle) ?></span></div>
     </a>
     <div class="top-act">
       <a class="round-btn" href="room.php?k=merah" aria-label="Merah belum ditangani (<?= $redN ?>)" title="Merah belum ditangani"><?= icon('alert', 21) ?><?= $redN ? '<span class="dot-n">' . ($redN > 99 ? '99+' : $redN) . '</span>' : '' ?></a>
@@ -218,7 +218,7 @@ function app_header(string $subtitle, string $extra = ''): void {
           <div class="menu-inner">
             <div class="menu-head">
               <button type="button" class="round-btn" data-close-menu aria-label="Tutup menu"><?= icon('back', 22) ?></button>
-              <img class="logo sm" src="assets/icons/icon-192.png" width="32" height="32" alt=""><span class="menu-brand">Artist Radar</span>
+              <img class="logo sm" src="assets/icons/icon-192.png" width="32" height="32" alt=""><span class="menu-brand"><?= h(app_name()) ?></span>
             </div>
             <h2 class="menu-title">Semua Fitur</h2>
             <?= menu_section('Halaman', $pages) ?>

@@ -203,8 +203,8 @@ $posRed = strpos($home, 'id="f2000000000000000001"'); $posYel = strpos($home, 'i
 ok($posRed !== false && $posYel !== false && $posRed < $posYel && str_contains($home, 'class="legend"'), 'Perlu ditinjau: merah selalu di atas, keterangan warna tampil');
 $fk = http('GET', '?tab=semua&color=kuning')['body'];
 ok(str_contains($fk, 'id="f2000000000000000002"') && !str_contains($fk, 'id="f2000000000000000001"'), 'filter warna kuning bekerja');
-ok(!preg_match('/#(0?ff|00ffff|22d3ee|06b6d4)\b/i', (string)file_get_contents("$ROOT/public/assets/style.css")) && str_contains((string)file_get_contents("$ROOT/public/assets/style.css"), '#A78BFA'),
-    'CSS: aksen #A78BFA, tanpa cyan');
+ok(!preg_match('/#(0?ff|00ffff|22d3ee|06b6d4)\b/i', (string)file_get_contents("$ROOT/public/assets/style.css")) && str_contains((string)file_get_contents("$ROOT/public/assets/style.css"), '--brand:#FF3A3B'),
+    'CSS: warna brand Holistic #FF3A3B, tanpa cyan');
 
 // =====================================================================
 section('v2-3. Thread: balasan non-merah digabung, merah di-reply ke pesan thread');

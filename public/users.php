@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $users = db()->query("SELECT email, name, role, created_at, last_login_at, tg_name FROM users ORDER BY role = 'koordinator' DESC, email")->fetchAll();
 $fmt = fn(?string $t) => $t ? to_local($t)->format('d M Y, H.i') : 'belum pernah';
-page_start('Member · Artist Radar');
+page_start('Member · ' . app_name());
 ?>
 <div class="wrap narrow">
   <?php app_header('Email yang boleh masuk'); ?>

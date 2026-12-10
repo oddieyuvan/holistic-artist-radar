@@ -69,7 +69,7 @@ function smtp_send(array $m, string $to, string $subject, string $body): void {
         $cmd('MAIL FROM:<' . $m['from'] . '>', [250]);
         $cmd('RCPT TO:<' . $to . '>', [250, 251]);
         $cmd('DATA', [354]);
-        $fromName = $m['from_name'] ?? 'Artist Radar';
+        $fromName = $m['from_name'] ?? app_name();
         $headers = [
             'Date: ' . date('r'),
             'From: =?UTF-8?B?' . base64_encode($fromName) . '?= <' . $m['from'] . '>',

@@ -30,7 +30,7 @@ $b->execute([$since]);
 $samples = array_map(fn($f) => '• ' . tg_line($f, 70), $b->fetchAll());
 
 tg_text(implode("\n", array_filter([
-    '<b>Rangkuman 24 jam · Artist Radar</b>',
+    '<b>Rangkuman 24 jam · ' . h(app_name()) . '</b>',
     'Temuan baru: <b>' . (int)$r['total'] . '</b> (post ' . (int)$r['post'] . ' · quote ' . (int)$r['quote'] . ' · balasan ' . (int)$r['reply'] . ')',
     '🔴 Merah ' . (int)$r['merah'] . ' · 🟡 Kuning ' . (int)$r['kuning'] . ' · ⚪ Biasa ' . (int)$r['biasa'],
     'Utama: ' . (int)$r['utama'] . ' · Terkait: ' . (int)$r['terkait'],

@@ -2,6 +2,8 @@
 // Salin jadi config.php dan isi. JANGAN taruh config.php di dalam public_html.
 return [
     'timezone' => 'Asia/Jakarta',
+    // Nama aplikasi di judul halaman, header, email login, dan pesan Telegram
+    'app_name' => 'Holistic Artist Radar',
 
     // Database MySQL (hPanel Hostinger → Databases)
     'db' => [

@@ -29,7 +29,7 @@ require_once __DIR__ . '/../src/bootstrap.php';
 require_once __DIR__ . '/../src/mailer.php';
 $to = (string)cfg('owner_email');
 try {
-    send_mail($to, 'Tes email Artist Radar', "Email dari Artist Radar sudah bisa dikirim.\nKode masuk akan dikirim dari alamat ini.\n");
+    send_mail($to, 'Tes email ' . app_name(), "Email dari " . app_name() . " sudah bisa dikirim.\nKode masuk akan dikirim dari alamat ini.\n");
     echo "Email tes terkirim ke $to. Cek inbox (dan Spam).\n";
 } catch (Throwable $e) {
     fwrite(STDERR, 'Email tes gagal: ' . $e->getMessage() . "\nCek lagi App Password-nya, lalu jalankan ulang.\n");

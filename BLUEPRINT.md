@@ -4,6 +4,8 @@ Versi 1, 10 Desember 2026. Disusun dari isi repo ini (template Artist Radar v2).
 
 Dokumen ini peta kerja untuk mengubah template Artist Radar menjadi radar milik Holistic. Isinya: apa yang dibangun, halaman apa saja, data apa yang disimpan, bagian mana yang perlu diganti untuk Holistic, dan urutan pasangnya. Bagian bertanda **[ISI]** masih menunggu jawaban dari tim Holistic.
 
+Update 10 Desember 2026: tahap 1 (branding) sudah dikerjakan. Nama aplikasi diambil dari config `app_name`, logo dan ikon dari logo Holistic Ecosystem ada di `public/assets/brand/` dan `public/assets/icons/`, warna aksen jadi monokrom dengan merah brand `#FF3A3B`.
+
 ## 1. Gambaran singkat
 
 Holistic Artist Radar adalah dashboard internal untuk tim Holistic. Radar ini memantau post publik di X yang menyebut Holistic atau membahas topik yang berkaitan, memberi warna merah, kuning, atau biasa pada tiap post, lalu mengirim kabar ke grup Telegram tim. Dari dashboard, tim bisa meninjau, mencatat tindakan, menyimpan bukti, dan meminta draf balasan dari Claude.

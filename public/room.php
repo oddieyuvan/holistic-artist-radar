@@ -25,7 +25,7 @@ $rows = $st->fetchAll();
 $back = 'room.php?k=' . $k;
 $latestId = (string)(db()->query("SELECT tweet_id FROM findings ORDER BY LENGTH(tweet_id) DESC, tweet_id DESC LIMIT 1")->fetchColumn() ?: '');
 
-page_start($room['title'] . ' · Artist Radar');
+page_start($room['title'] . ' · ' . app_name());
 ?>
 <div class="wrap">
   <?php app_header($room['title']); ?>

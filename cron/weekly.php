@@ -10,7 +10,7 @@ $since = ago_utc(7 * 86400);
 $one = function (string $sql, array $a = []): int { $s = db()->prepare($sql); $s->execute($a); return (int)$s->fetchColumn(); };
 $red = $one("SELECT COUNT(*) FROM findings WHERE color = 'merah' AND created_at >= ?", [$since]);
 $redOpen = $one("SELECT COUNT(*) FROM findings WHERE color = 'merah' AND status IN ('baru','ditinjau')");
-$lines = ['<b>Rangkuman mingguan koordinator · Artist Radar</b>', "🔴 Merah 7 hari: <b>$red</b> · masih terbuka (total): <b>$redOpen</b>", '', '<b>Tindakan (diisi 7 hari terakhir)</b>'];
+$lines = ['<b>Rangkuman mingguan koordinator · ' . h(app_name()) . '</b>', "🔴 Merah 7 hari: <b>$red</b> · masih terbuka (total): <b>$redOpen</b>", '', '<b>Tindakan (diisi 7 hari terakhir)</b>'];
 $t = db()->prepare('SELECT tindakan, COUNT(*) AS n FROM findings WHERE tindakan IS NOT NULL AND tindakan_at >= ? GROUP BY tindakan');
 $t->execute([$since]);
 $tind = $t->fetchAll();
