@@ -161,7 +161,7 @@ Semua rahasia diisi lewat terminal di server (`php cron/set_secret.php ...`, `se
 | 0. Bahan | Tim mengisi semua bagian **[ISI]** di dokumen ini dan formulir `ISI-KNOWLEDGE.md` | Daftar kata kunci, handle, logo, warna, daftar member |
 | 1. Branding | Ganti nama, logo, ikon, warna (bagian 6a). Tambah kunci `app_name` di config | Tampilan Holistic |
 | 2. Isi Holistic | Ganti contoh JRUHUB di `config.example.php`, isi `knowledge/` dan `prompts/klarifikasi.md` | Radar siap memantau topik Holistic |
-| 3. Tes lokal | `php tests/run.php --keep`, buka `http://127.0.0.1:8765`, cek semua halaman | 194 cek lolos, tampilan sudah benar |
+| 3. Tes lokal | Preview: `php tools/preview.php`, buka `http://127.0.0.1:8090`, login `admin@preview.local` (kode ada di `preview/mail.log`). Tes otomatis: `php tests/run.php` | Tampilan sudah benar, 194 cek lolos |
 | 4. Hosting | Pilih A atau B, buat database, upload, isi config | Dashboard bisa dibuka lewat HTTPS |
 | 5. Telegram | Bot, grup, webhook, perintah | `/bantuan` dijawab di grup |
 | 6. X API | Bearer Token, spending limit, uji query | Temuan pertama masuk |
