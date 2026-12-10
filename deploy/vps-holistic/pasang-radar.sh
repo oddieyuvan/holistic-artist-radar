@@ -34,7 +34,9 @@ else
 fi
 mkdir -p "$DIR/db" "$DIR/log" "$DIR/arsip" "$DIR/cadangan/db"
 chown -R radar:radar "$DIR"
-chmod 750 "$DIR" "$DIR/db" "$DIR/arsip" "$DIR/cadangan"
+# nginx (www-data) hanya boleh melewati folder proyek dan membaca public/. config, db, arsip tetap tertutup.
+chmod 751 "$DIR"; chmod 750 "$DIR/db" "$DIR/arsip" "$DIR/cadangan"
+chmod -R o+rX "$DIR/public"
 
 echo "== 3. Database SQLite dan config"
 if [ ! -f "$DIR/db/radar.sqlite" ]; then
